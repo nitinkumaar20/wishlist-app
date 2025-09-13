@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  password String
+  wishlist Wishlist[]
+}
+
+model Wishlist {
+  id        Int    @id @default(autoincrement())
+  productId Int
+  productName String
+  userId    Int
+  user      User   @relation(fields: [userId], references: [id])
+}
